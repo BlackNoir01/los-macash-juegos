@@ -1,4 +1,5 @@
 const sources = {
+  impostor: ['index.html', /<title>Impostor\s+(v[\d.]+)<\/title>/i],
   pulso: ['README.md', /^#\s+Pulso\s+(v[\d.]+)/im],
   charadas: ['docs/index.html', /<title>Charadas\s+(v[\d.]+)<\/title>/i]
 }
@@ -15,12 +16,12 @@ async function refresh(id) {
     const response = await fetch(url, {cache: 'no-cache', signal: AbortSignal.timeout(10000)})
     if (!response.ok) throw Error(response.status)
     const version = (await response.text()).match(pattern)?.[1]
-    if (!version) throw Error('Versión no encontrada')
+    if (!version) throw Error('VersiÃ³n no encontrada')
     label.textContent = version
-    label.title = 'Versión del repositorio'
+    label.title = 'VersiÃ³n del repositorio'
     localStorage.setItem(key, version)
   } catch {
-    label.title = 'Última versión conocida. Sin verificar.'
+    label.title = 'Ãšltima versiÃ³n conocida. Sin verificar.'
   }
 }
 
