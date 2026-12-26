@@ -1,0 +1,77 @@
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100svh;display:grid;place-items:center;
+ padding:88px 0 90px;position:relative;color:#fff8df;font-family:"Segoe UI",sans-serif;
+ background:radial-gradient(ellipse at 50% 20%,transparent 10%,#030e19ad 95%),
+ repeating-linear-gradient(90deg,#0003 0 2px,#ffffff09 3px,transparent 5px 82px),#244552
+}
+main{
+ --size:min(32vw,max(200px,42vh),330px);display:flex;justify-content:center;gap:calc(var(--size)*.23);
+ position:relative;width:min(92%,calc(var(--size)*2.98));isolation:isolate
+}
+main div{
+ position:absolute;top:100%;width:100%;height:24px;border-radius:3px;
+ background:linear-gradient(#fff5,transparent 12%,#38160244 76%,#31130399),
+ repeating-linear-gradient(179deg,#51270030,transparent 2px 4px),#bd7944;
+ box-shadow:0 3px #52280f,0 9px 10px #0007,0 32px 38px #0008
+}
+main div:before{
+ content:"";position:absolute;bottom:100%;width:100%;height:32px;
+ clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);
+ background:linear-gradient(#89522c,#efb477)
+}
+a{
+ --ink:#261348;--base:#7436c8;--light:#ca90ff;
+ width:var(--size);aspect-ratio:.72;position:relative;container-type:inline-size;
+ color:inherit;text-decoration:none;z-index:1;border-radius:2%;
+ background:linear-gradient(100deg,#fff3,transparent 30%,#0002),
+ radial-gradient(circle at 50% 34%,transparent 12%,var(--base) 62%,var(--ink) 135%),
+ repeating-conic-gradient(from 5deg at 50% 34%,var(--base) 0 10deg,var(--light) 11deg 20deg);
+ box-shadow:inset 2px 2px 3px #fff6,inset -3px -3px 5px #0005,0 3px 4px #170900aa,-9px 8px 16px #0006;
+ transition:transform .3s
+}
+#charadas{--ink:#103844;--base:#049c91;--light:#8affd9}
+a:before,a:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+a:before{background:linear-gradient(90deg,#0006,transparent 4%,#0003 5%,#fff3 6%,transparent 8%),radial-gradient(#fff3 15%,transparent 20%) 0 0/5px 5px}
+a:after{inset:3% 4% 3% 8%;border:1px solid #fff6}
+svg,strong,a span,b,small{position:absolute;left:52%;translate:-50%;white-space:nowrap}
+svg{top:8%;width:95%;filter:drop-shadow(0 5px 0 #0003)}
+strong{
+ top:54%;font:1000 24cqw/.95 "Arial Black",sans-serif;letter-spacing:-.065em;
+ transform:rotate(-5deg);paint-order:stroke;-webkit-text-stroke:2.5cqw var(--ink);
+ text-shadow:0 2cqw var(--ink),0 3cqw #0004
+}
+#charadas strong{font-size:16cqw;top:57%}
+a span{top:74%;font-size:max(12px,5cqw);font-weight:700;text-shadow:0 1px 3px #000}
+b,small{background:var(--ink);border-radius:99px;padding:1cqw 4cqw;font-size:max(12px,4.6cqw)}
+small{top:5%;left:auto;right:7%;translate:none;font-weight:700}
+small:empty{display:none}
+b{
+ top:82%;background:#ffda52;color:var(--ink);font-size:6cqw;
+ padding:2cqw 11cqw;border:2px solid var(--ink);box-shadow:0 1cqw var(--ink),inset 0 2px #fff7
+}
+b:before{content:"";display:inline-block;border: .36em solid transparent;border-left:.55em solid;margin-right:.14em}
+a:focus-visible{outline:4px solid #ffe26f;outline-offset:6px}
+@media(hover:hover){a:hover{transform:translateY(-12px) rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){a{transition:none}}
+footer{position:absolute;bottom:20px;font-size:14px;color:#bed0d5}
+@media(max-width:650px){
+ main{--size:clamp(168px,32svh,235px);flex-direction:column;align-items:center;width:min(90%,340px);gap:56px}
+ main:before{content:"";position:absolute;top:calc(50% - 28px);width:100%;height:18px;background:linear-gradient(#efb477,#a76632 30%,#77411e);box-shadow:0 12px 16px #0007}
+ body{padding-top:88px}
+}
+
+h1{
+ position:absolute;top:18px;right:3%;margin:0;padding:10px 24px;
+ font:bold clamp(14px,2vw,17px) "Segoe UI",sans-serif;color:#ffe8ab;
+ background:linear-gradient(#ffffff10,transparent),#142d37;
+ border:3px ridge #d49b5c;border-radius:6px;
+ box-shadow:inset 0 2px 5px #0009,0 3px #754020,0 6px 10px #0007
+}
+h1 span{font-size:.88em;font-weight:500;color:#fff5dc}
+h1:before,h1:after{
+ content:"";position:absolute;top:calc(50% - 3px);width:6px;height:6px;
+ background:linear-gradient(135deg,#ffe7ad,#9a5f24);border-radius:50%;box-shadow:0 1px 2px #000
+}
+h1:before{left:8px}
+h1:after{right:8px}
