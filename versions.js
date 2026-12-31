@@ -40,9 +40,14 @@ if (page.searchParams.has('_macash')) {
   page.searchParams.delete('_macash')
   history.replaceState(history.state, '', page)
 }
+page.hash = ''
+
+function canUpdatePage() {
+  return !document.hidden && !document.querySelector('#player[open]') && location.protocol !== 'file:'
+}
 
 async function checkPage() {
-  if (document.hidden || location.protocol === 'file:') return
+  if (!canUpdatePage()) return
   const url = new URL(page)
   url.searchParams.set('_macash', Math.floor(Date.now() / 60000))
   try {
@@ -50,7 +55,7 @@ async function checkPage() {
     if (!response.ok) return
     const html = await response.text()
     const next = html.match(/src="(versions\.js\?v=[\d.]+)"/)?.[1]
-    if (next && next.localeCompare(script, 'en', {numeric:true}) > 0) location.replace(url)
+    if (canUpdatePage() && next && next.localeCompare(script, 'en', {numeric:true}) > 0) location.replace(url)
   } catch {
     // Mantener la biblioteca disponible si se pierde la conexión.
   }

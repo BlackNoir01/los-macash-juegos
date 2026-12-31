@@ -6,23 +6,30 @@ body{
  repeating-linear-gradient(90deg,#0003 0 2px,#ffffff09 3px,transparent 5px 82px),#244552
 }
 main{
- --size:min(24vw,max(200px,42vh),330px);display:flex;justify-content:center;gap:calc(var(--size)*.23);
+ --size:min(24vw,max(200px,42vh),330px);--height:calc(var(--size)/.72);
+ --row:calc(var(--height) + 88px);--depth:32px;--edge:24px;
+ display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--row) - var(--height)) calc(var(--size)*.23);
  position:relative;width:min(92%,calc(var(--size)*3.83));isolation:isolate
 }
-main div{
- position:absolute;top:100%;width:100%;height:24px;border-radius:3px;
- background:linear-gradient(#fff5,transparent 12%,#38160244 76%,#31130399),
- repeating-linear-gradient(179deg,#51270030,transparent 2px 4px),#bd7944;
- box-shadow:0 3px #52280f,0 9px 10px #0007,0 32px 38px #0008
+/* El mismo fondo dibuja una repisa por fila, incluso si la última queda incompleta. */
+main:before,main:after{
+ content:"";position:absolute;inset:var(--height) 0 calc(-1 * var(--edge) - 36px);
+ background-size:100% var(--row);background-repeat:repeat-y;pointer-events:none
 }
-main div:before{
- content:"";position:absolute;bottom:100%;width:100%;height:32px;
- clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);
- background:linear-gradient(#89522c,#efb477)
+main:before{
+ top:calc(var(--height) - var(--depth));
+ background-image:linear-gradient(#89522c,#efb477 var(--depth),transparent var(--depth));
+ mask:linear-gradient(135deg,transparent calc(var(--depth)*.7),black 0) 0 0/100% var(--row),
+      linear-gradient(225deg,transparent calc(var(--depth)*.7),black 0) 0 0/100% var(--row);
+ mask-composite:intersect
+}
+main:after{
+ background-image:linear-gradient(#dba16d,#bd7944 3px,#8b4928 var(--edge),#52280f var(--edge),
+ #52280f calc(var(--edge) + 3px),#0007 calc(var(--edge) + 3px),transparent calc(var(--edge) + 35px))
 }
 a{
  --ink:#261348;--base:#7436c8;--light:#ca90ff;
- width:var(--size);aspect-ratio:.72;position:relative;container-type:inline-size;
+ width:var(--size);height:var(--height);position:relative;container-type:inline-size;
  color:inherit;text-decoration:none;z-index:1;border-radius:2%;
  background:linear-gradient(100deg,#fff3,transparent 30%,#0002),
  radial-gradient(circle at 50% 34%,transparent 12%,var(--base) 62%,var(--ink) 135%),
@@ -56,12 +63,6 @@ a:focus-visible{outline:4px solid #ffe26f;outline-offset:6px}
 @media(hover:hover){a:hover{transform:translateY(-12px) rotate(-2deg)}}
 @media(prefers-reduced-motion:reduce){a{transition:none}}
 footer{position:absolute;bottom:20px;font-size:14px;color:#bed0d5}
-@media(max-width:650px){
- main{--size:clamp(168px,32svh,235px);flex-direction:column;align-items:center;width:min(90%,340px);gap:56px}
- main:before,main:after{content:"";position:absolute;top:calc((100% - 112px)/3);width:100%;height:18px;background:linear-gradient(#efb477,#a76632 30%,#77411e);box-shadow:0 12px 16px #0007}
- main:after{top:calc((200% - 56px)/3)}
- body{padding-top:88px}
-}
 
 h1{
  position:absolute;top:18px;right:3%;margin:0;padding:10px 24px;
@@ -77,3 +78,42 @@ h1:before,h1:after{
 }
 h1:before{left:8px}
 h1:after{right:8px}
+
+@media(max-width:650px), (max-width:950px) and (max-height:500px){
+ body{padding:68px 0 52px;align-items:start}
+ h1{right:auto;top:12px;text-align:center;max-width:96%;padding:9px 20px}
+ footer{bottom:8px;font-size:12px}
+ main{
+  --row:calc(50svh - 34px);--depth:16px;--edge:14px;
+  --size:min(41vw,max(110px,calc((var(--row) - 56px)*.72)),234px);
+  --height:clamp(calc(var(--size)/.72),calc(var(--row) - 56px),calc(var(--size)/.62));
+  width:calc(var(--size)*2.32);column-gap:calc(var(--size)*.14);
+  margin-top:max(0px,calc((var(--row) - var(--height) - 56px)/2))
+ }
+ svg{top:calc(33% - 34cqw)}
+ a span{font-size:clamp(10px,7.5cqw,14px);text-shadow:0 1px 2px #000,0 0 5px var(--ink)}
+ b{font-size:max(11px,8cqw);padding:1.5cqw 10cqw}
+ a:active{filter:brightness(1.14)}
+}
+@media(orientation:landscape) and (max-width:950px) and (max-height:500px){
+ main{
+  --row:calc(100svh - 68px);--size:min(21vw,max(110px,calc((var(--row) - 56px)*.72)));
+  width:calc(var(--size)*4.63)
+ }
+}
+
+html:has(#player[open]){overflow:hidden}
+#player{
+ position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;max-width:none;
+ height:100dvh;max-height:none;background:#142d37;color:inherit
+}
+#player[open]{display:flex;flex-direction:column}
+#player header{display:flex;align-items:center;gap:16px;padding:0 12px;font-weight:700}
+#player button{
+ border:0;min-height:44px;padding:0 10px;color:#ffda52;background:none;
+ cursor:pointer;font:inherit
+}
+#player button:focus-visible{outline:2px solid #ffda52;outline-offset:-3px}
+#player p{margin:auto;padding:16px;text-align:center}
+#player p:empty{display:none}
+#player iframe{flex:1;min-height:0;width:100%;border:0}

@@ -2,9 +2,17 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142d37">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Juegos Macash">
 <title>Juegos Macash - colbox estuvo aqui</title>
-<link rel="stylesheet" href="shelf.css?v=1.1.2">
-<script defer src="versions.js?v=1.1.2"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="shelf.css?v=1.2.0">
+<script defer src="portal.js?v=1.2.0"></script>
+<script defer src="versions.js?v=1.2.0"></script>
 <h1>Juegos Macash <span>- colbox estuvo aqui</span></h1>
 <main aria-label="Biblioteca de juegos">
   <a id="pulso" href="https://blacknoir01.github.io/pulso/" aria-label="Jugar Pulso">
@@ -47,7 +55,13 @@
     </svg>
     <strong>Impostor</strong><span>3 o más jugadores</span><b>Jugar</b>
   </a>
-  <div aria-hidden="true"></div>
 </main>
-<footer>v1.1</footer>
+<footer>v1.2</footer>
+<dialog id="player" aria-labelledby="gameName">
+  <header>
+    <button type="button" autofocus>← Inicio</button>
+    <span id="gameName"></span>
+  </header>
+  <p role="status"></p>
+</dialog>
 </html>
