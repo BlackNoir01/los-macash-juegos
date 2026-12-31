@@ -1,6 +1,42 @@
 const shelf = document.querySelector('main')
 const player = document.querySelector('#player')
 const statusText = player.querySelector('[role="status"]')
+const installButton = document.querySelector('#install')
+const installHelp = document.querySelector('#installHelp')
+let installPrompt
+
+installButton.hidden = matchMedia('(display-mode: standalone)').matches || !!navigator.standalone
+
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault()
+  installPrompt = event
+})
+
+window.addEventListener('appinstalled', () => {
+  installButton.hidden = true
+  installPrompt = null
+  installHelp.close()
+})
+
+installButton.addEventListener('click', async () => {
+  if (installPrompt) {
+    const prompt = installPrompt
+    installPrompt = null
+    try {
+      await prompt.prompt()
+      return
+    } catch {
+      // Si el navegador descarta la solicitud, queda la opción del menú.
+    }
+  }
+
+  const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  installHelp.querySelector('p').textContent = appleMobile
+    ? 'Abre el portal en Safari, toca Compartir y elige Añadir a pantalla de inicio. Activa Abrir como app web si aparece y toca Añadir.'
+    : 'Busca Instalar aplicación o Añadir a pantalla de inicio en el menú de tu navegador. Si no aparece ninguna opción, comprueba si ya tienes Juegos Macash instalado o abre el portal en Chrome o Edge.'
+  installHelp.showModal()
+})
 
 function showGame() {
   const game = [...shelf.querySelectorAll('a[id]')].find(link => location.hash === '#jugar/' + link.id)
@@ -12,7 +48,7 @@ function showGame() {
 
   const frame = document.createElement('iframe')
   frame.title = game.querySelector('strong').textContent
-  player.querySelector('#gameName').textContent = frame.title
+  player.setAttribute('aria-label', frame.title)
   statusText.textContent = 'Cargando…'
   if (game.origin === location.origin) {
     frame.allow = 'accelerometer; gyroscope; screen-wake-lock; clipboard-write; camera'
@@ -51,7 +87,6 @@ function returnHome() {
   }
 }
 
-player.querySelector('button').addEventListener('click', returnHome)
 player.addEventListener('cancel', event => {
   event.preventDefault()
   returnHome()

@@ -1,4 +1,4 @@
-const version = '1.2.0'
+const version = '1.3.0'
 const cacheName = 'macash-portal-' + version
 const files = [
   './', './shelf.css?v=' + version, './portal.js?v=' + version, './versions.js?v=' + version,

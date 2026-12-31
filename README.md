@@ -5,9 +5,9 @@ GitHub Pages publica el portal desde la raíz de `main`. Cada juego se publica p
 
 ## Instalar y jugar
 
-Abre el portal por HTTPS. En Android, elige **Instalar aplicación** o **Añadir a la pantalla de inicio** en el menú del navegador. En iPhone, usa **Compartir → Añadir a pantalla de inicio** en Safari y activa **Abrir como app web** si aparece la opción.
+Abre el portal por HTTPS y toca el icono de descarga de la esquina superior izquierda. Según el navegador, aparecerá la opción de instalar la aplicación o una guía con los pasos para añadirla a la pantalla de inicio. El icono se oculta al abrir la PWA instalada.
 
-Instala solo Juegos Macash. Al tocar una caja, el portal carga el juego en un `iframe` dentro de la misma ventana. **← Inicio** cierra el juego y vuelve a la biblioteca. Si el juego está en pantalla completa, sal de ese modo para ver el botón.
+Instala solo Juegos Macash. Al tocar una caja, el juego ocupa toda la ventana de la PWA sin barras ni botones del portal. Cada juego conserva sus propios controles y decide cuándo activar el modo de pantalla completa. Para volver a la biblioteca puedes usar Atrás si tu dispositivo lo permite.
 
 Después de una primera carga con conexión, la biblioteca queda guardada en el dispositivo. La disponibilidad sin conexión de cada juego depende de ese juego. El servicio de caché del portal solo cubre su propia carpeta.
 
